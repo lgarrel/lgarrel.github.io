@@ -29,30 +29,6 @@
     color: var(--text);
     font-family: 'Syne', sans-serif;
     overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* Custom cursor */
-  .cursor {
-    width: 12px; height: 12px;
-    background: var(--cyan);
-    border-radius: 50%;
-    position: fixed;
-    top: 0; left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease;
-    mix-blend-mode: screen;
-  }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1px solid rgba(124,58,237,0.6);
-    border-radius: 50%;
-    position: fixed;
-    top: 0; left: 0;
-    pointer-events: none;
-    z-index: 9998;
-    transition: transform 0.4s ease, width 0.3s, height 0.3s;
   }
 
   /* ── NOISE overlay ── */
@@ -244,32 +220,6 @@
   .hero-cta:hover {
     transform: translateY(-2px);
     box-shadow: 0 0 50px rgba(124,58,237,0.6);
-  }
-
-  .scroll-indicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-family: 'Space Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    animation: bounce 2s ease-in-out infinite;
-  }
-
-  .scroll-line {
-    width: 1px; height: 40px;
-    background: linear-gradient(to bottom, var(--purple-light), transparent);
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(8px); }
   }
 
   /* ── SECTIONS COMMON ── */
@@ -725,10 +675,6 @@
 </head>
 <body>
 
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
 <!-- Nav -->
 <nav>
   <div class="nav-logo">L.G</div>
@@ -756,7 +702,7 @@
     </h1>
     <p class="hero-desc">
       Étudiant passionné par les <strong>nouvelles technologies</strong> et le développement jeu.
-      À la recherche d'un stage pour mettre en pratique mes compétences en <strong>C++</strong>, 
+      À la recherche d'un stage ou d'une alternance pour mettre en pratique mes compétences en <strong>C++</strong>, 
       améliorer mon apprentissage d'Unity et contribuer à des projets concrets.
     </p>
     <a href="#projects" class="hero-cta">
@@ -765,10 +711,6 @@
     </a>
   </div>
 
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
-    <span>SCROLL</span>
-  </div>
 </section>
 
 <div class="deco-line"></div>
@@ -779,7 +721,7 @@
     <div class="about-card">
       <div class="about-initial">LG</div>
       <div class="about-name-card">Loïc Garrel</div>
-      <div class="about-role-card">Développeur C++ · En recherche de stage</div>
+      <div class="about-role-card">Développeur C++ · En recherche de stage ou d'alternance</div>
       <ul class="contact-list">
         <li>
           <div class="icon">✉</div>
@@ -809,7 +751,7 @@
       que ce soit pour collaborer sur un projet collectif ou relever des <strong>défis techniques</strong>.
     </p>
     <p>
-      Aujourd'hui, je recherche un <strong>stage</strong> qui me permettra de mettre en pratique mes
+      Aujourd'hui, je recherche un <strong>stage</strong> ou une <strong>alternance</strong> qui me permettra de mettre en pratique mes
       compétences en développement C++, en utilisation d'Unity, progresser aux côtés de professionnels expérimentés
       et contribuer concrètement aux projets de l'entreprise.
     </p>
@@ -883,97 +825,7 @@
   <div class="section-label">Projets</div>
   <div class="section-title">Ce que<br>j'ai fait</div>
 
-  <div class="projects-grid">
-
-    <!-- Shoot Em Up -->
-    <div class="project-card fade-in">
-      <div class="project-number">01</div>
-      <div class="project-info">
-        <h3>Shoot 'Em Up</h3>
-        <div class="project-meta">
-          <span class="project-badge badge-tech">C++</span>
-          <span class="project-badge badge-team">Équipe de 2</span>
-          <span class="project-badge badge-duration">2 semaines</span>
-        </div>
-        <p class="project-desc">
-          Jeu mêlant shoot 'em up et bullet hell. Le joueur incarne un chef cuistot qui survit à des vagues
-          d'ennemis croissantes. Implémentation des mécaniques de tir, patterns de déplacement ennemis,
-          gestion des collisions et progression par salles.
-        </p>
-      </div>
-      <a href="https://github.com/lgarrel/Cafard-Nahum" class="project-link" target="_blank">
-        GitHub
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </a>
-    </div>
-
-    <!-- Tuv Tales -->
-    <div class="project-card fade-in">
-      <div class="project-number">02</div>
-      <div class="project-info">
-        <h3>Yuv Tales</h3>
-        <div class="project-meta">
-          <span class="project-badge badge-tech">C# · Unity</span>
-          <span class="project-badge badge-team">Équipe de 7</span>
-          <span class="project-badge badge-duration">2 mois</span>
-        </div>
-        <p class="project-desc">
-          Yuv Tales est le premier projet que j'ai réalisé sur Unity. C'est un jeu d'exploration
-          avec des enigmes à résoudre. J'ai notamment développé un système de dialogue complet, avec système de flag,
-          choix multiple, reconnaissance de pnj,...
-        </p>
-      </div>
-      <a href="https://github.com/medlp/Yuv-Tales" class="project-link" target="_blank">
-        GitHub
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </a>
-    </div>
-
-    <!-- Moteur 3D -->
-    <div class="project-card fade-in">
-      <div class="project-number">03</div>
-      <div class="project-info">
-        <h3>Moteur 3D</h3>
-        <div class="project-meta">
-          <span class="project-badge badge-tech">C++ · DirectX 12</span>
-          <span class="project-badge badge-team">Équipe de 3</span>
-          <span class="project-badge badge-duration">1 mois</span>
-        </div>
-        <p class="project-desc">
-          Moteur de rendu 3D from scratch en C++ et DirectX 12. Pipeline graphique bas niveau,
-          architecture ECS (Entity Component System) pour la gestion des entités, rendu de scènes 3D
-          en temps réel. Démonstration des capacités via un jeu de type rail shooter développé par-dessus.
-        </p>
-      </div>
-      <a href="https://github.com/lgarrel/Engine-3D" class="project-link" target="_blank">
-        GitHub
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </a>
-    </div>
-
-    <!-- Grocery Grab -->
-    <div class="project-card fade-in">
-      <div class="project-number">04</div>
-      <div class="project-info">
-        <h3>Grocery Grab</h3>
-        <div class="project-meta">
-          <span class="project-badge badge-tech">C# · Unity</span>
-          <span class="project-badge badge-team">Équipe de 2</span>
-          <span class="project-badge badge-duration">2 semaines</span>
-        </div>
-        <p class="project-desc">
-          Jeu de type Couch Game en co-op local. Possibilité de jouer à 2 joueurs clavier/manette.
-          Grocery Grab est basé sur une physique de jeu amusante pour amener du chaos à chaque partie.
-          Des améliorations vont voir le jour tel que une co-op en ligne, ajout d'items, et de levels.
-        </p>
-      </div>
-      <a href="https://github.com/medlp/Grocery-Grab" class="project-link" target="_blank">
-        GitHub
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </a>
-    </div>
-
-  </div>
+  <div class="projects-grid"></div>
 </section>
 
 <div class="deco-line"></div>
@@ -984,7 +836,7 @@
     <div class="section-label" style="justify-content:center">Contact</div>
     <div class="section-title">Travaillons<br>Ensemble</div>
     <p>
-      Je suis actuellement à la recherche d'un <strong style="color:var(--text)">stage en développement C++</strong>.
+      Je suis actuellement à la recherche d'un <strong style="color:var(--text)">stage ou d'une alternance en développement C++</strong>.
       N'hésite pas à me contacter pour discuter d'une opportunité !
     </p>
     <div class="contact-buttons">
@@ -1008,33 +860,6 @@
 </footer>
 
 <script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
-  });
-
-  (function animateRing() {
-    rx += (mx - rx - 18) * 0.12;
-    ry += (my - ry - 18) * 0.12;
-    ring.style.transform = `translate(${rx}px, ${ry}px)`;
-    requestAnimationFrame(animateRing);
-  })();
-
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.transform += ' scale(1.5)';
-      ring.style.width = '50px'; ring.style.height = '50px';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.width = '36px'; ring.style.height = '36px';
-    });
-  });
-
   // Scroll fade-in
   const observer = new IntersectionObserver(entries => {
     entries.forEach((entry, i) => {
@@ -1045,6 +870,279 @@
   }, { threshold: 0.1 });
 
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+<script>
+(function () {
+  // À remplir seulement si ton site n'est PAS sur xxx.github.io
+  let OWNER = '';
+  let REPO = '';
+
+  if (!OWNER && location.hostname.endsWith('.github.io')) {
+    OWNER = location.hostname.split('.')[0];
+    REPO = location.pathname.split('/')[1];
+    if (!REPO || REPO.endsWith('.html')) {
+      REPO = location.hostname;
+    }
+  }
+
+  const TOKEN_KEY = 'portfolio-token';
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const make = (tag, className, text) => {
+    const el = document.createElement(tag);
+    el.className = className || '';
+    el.textContent = text || '';
+    return el;
+  };
+
+  const style = make('style', '', `
+    .project-photo { width: 100%; max-height: 260px; object-fit: cover; margin-bottom: 1rem; }
+    .admin-bar { position: fixed; right: 1rem; bottom: 1rem; z-index: 2000; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+    .admin-btn { padding: .7rem 1rem; background: #7c3aed; color: #fff; border: 0; border-radius: 2px; cursor: pointer; font: .75rem 'Space Mono', monospace; }
+    [contenteditable="true"] { outline: 1px dashed #22d3ee; outline-offset: 4px; }
+    dialog { margin: auto; width: min(92vw, 480px); padding: 1.5rem; background: #0d0820; color: #e2d9f3; border: 1px solid #a855f7; }
+    dialog label { display: block; margin-bottom: .8rem; font-size: .85rem; }
+    dialog input, dialog textarea { display: block; width: 100%; margin-top: .3rem; padding: .5rem; background: #05030f; color: #fff; border: 1px solid #555; font: inherit; }
+  `);
+  document.head.appendChild(style);
+
+  // Les points des compétences ne doivent pas être effaçables
+  $$('.skill-tag').forEach(tag => {
+    const span = make('span', '', tag.textContent.trim());
+    const dot = tag.querySelector('.skill-dot');
+    tag.textContent = '';
+    tag.append(dot, span);
+  });
+
+  const texts = $$('.hero-tag, h1 span, .hero-desc, .about-role-card, .about-name-card, .section-label, .section-title, .about-text p, .skill-card-title, .skill-tag span, .project-info h3, .project-badge, .project-desc, .contact-cta p, footer p');
+  const grid = $('.projects-grid');
+  const fixedCount = grid.children.length;
+  let data = { texts: {}, projects: [] };
+  let editing = false;
+  let dirty = false;
+
+  function render() {
+    texts.forEach((el, i) => {
+      if (data.texts[i] !== undefined) {
+        el.innerHTML = data.texts[i];
+      }
+    });
+    $$('.added-project').forEach(el => el.remove());
+    data.projects.forEach((p, i) => {
+      const card = make('div', 'project-card added-project');
+      const number = String(fixedCount + i + 1).padStart(2, '0');
+      const info = make('div', 'project-info');
+      if (p.photo) {
+        const img = make('img', 'project-photo');
+        img.src = p.photo;
+        img.alt = p.name;
+        info.append(img);
+      }
+      const meta = make('div', 'project-meta');
+      p.skills.split(',').forEach(s => meta.append(make('span', 'project-badge badge-tech', s.trim())));
+      info.append(make('h3', '', p.name), meta, make('p', 'project-desc', p.summary));
+      card.append(make('div', 'project-number', number), info);
+      if (p.git.startsWith('https://')) {
+        const link = make('a', 'project-link', 'GitHub');
+        link.href = p.git;
+        link.target = '_blank';
+        card.append(link);
+      }
+      if (editing) {
+        const edit = make('button', 'admin-btn', 'Modifier le projet');
+        edit.onclick = () => openForm(i);
+        const del = make('button', 'admin-btn', 'Supprimer');
+        del.onclick = () => {
+          if (confirm('Supprimer ce projet ?')) {
+            data.projects.splice(i, 1);
+            dirty = true;
+            render();
+          }
+        };
+        info.append(edit, ' ', del);
+      }
+      grid.append(card);
+    });
+  }
+
+  function api(path, options = {}, accept = 'application/vnd.github+json') {
+    return fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`, {
+      ...options,
+      cache: 'no-store',
+      headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}`, Accept: accept }
+    });
+  }
+
+  let sha;
+  async function startEditing() {
+    if (!OWNER) {
+      alert('Ouvre le site en ligne, ou remplis OWNER et REPO dans portfolio.js.');
+      return;
+    }
+    if (!localStorage.getItem(TOKEN_KEY)) {
+      const token = prompt('Colle ton token GitHub :');
+      if (!token) {
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, token.trim());
+    }
+    const repo = await api('');
+    if (!repo.ok || !(await repo.json()).permissions.push) {
+      localStorage.removeItem(TOKEN_KEY);
+      alert('Token refusé : accès en écriture impossible.');
+      return;
+    }
+    const meta = await api('/contents/content.json', {}, 'application/vnd.github.object+json');
+    if (meta.ok) {
+      sha = (await meta.json()).sha;
+      const raw = await api('/contents/content.json', {}, 'application/vnd.github.raw+json');
+      if (!raw.ok) {
+        alert('Lecture impossible, réessaie.');
+        return;
+      }
+      data = await raw.json();
+    } else if (meta.status !== 404) {
+      alert('Lecture impossible, réessaie.');
+      return;
+    }
+    editing = true;
+    render();
+    texts.forEach((el, i) => {
+      el.contentEditable = 'true';
+      el.oninput = () => {
+        data.texts[i] = el.innerHTML;
+        dirty = true;
+      };
+    });
+    $$('.fade-in').forEach(el => el.classList.add('visible'));
+    editButton.hidden = true;
+    addButton.hidden = false;
+    saveButton.hidden = false;
+  }
+
+  async function publish() {
+    saveButton.disabled = true;
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    const response = await api('/contents/content.json', {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Mise à jour du portfolio', content: btoa(binary), sha: sha })
+    });
+    saveButton.disabled = false;
+    if (!response.ok) {
+      alert(`Échec de la publication (erreur ${response.status}).`);
+      return;
+    }
+    sha = (await response.json()).content.sha;
+    dirty = false;
+    alert('Publié ! Le site sera à jour dans une à deux minutes.');
+  }
+
+  async function shrink(file) {
+    const image = await createImageBitmap(file);
+    const scale = Math.min(1, 900 / image.width);
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width * scale;
+    canvas.height = image.height * scale;
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/jpeg', 0.8);
+  }
+
+  const dialog = make('dialog');
+  dialog.innerHTML = `<form method="dialog">
+    <label>Nom du projet<input name="title" required></label>
+    <label>Résumé<textarea name="summary" rows="4" required></textarea></label>
+    <label>Compétences (séparées par des virgules)<input name="skills" required></label>
+    <label>Lien Git<input name="git" type="url" placeholder="https://github.com/..."></label>
+    <label>Photo<input name="photo" type="file" accept="image/*"></label>
+    <button class="admin-btn">Valider</button>
+    <button class="admin-btn" type="button" data-cancel>Annuler</button>
+  </form>`;
+  document.body.append(dialog);
+  const form = dialog.querySelector('form');
+  dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
+  let current = null;
+
+  function openForm(index) {
+    current = index;
+    form.reset();
+    if (index !== null) {
+      const p = data.projects[index];
+      form.elements.title.value = p.name;
+      form.elements.summary.value = p.summary;
+      form.elements.skills.value = p.skills;
+      form.elements.git.value = p.git;
+    }
+    dialog.showModal();
+  }
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const fields = form.elements;
+    const project = {
+      name: fields.title.value,
+      summary: fields.summary.value,
+      skills: fields.skills.value,
+      git: fields.git.value,
+      photo: ''
+    };
+    if (current !== null) {
+      project.photo = data.projects[current].photo;
+    }
+    if (fields.photo.files[0]) {
+      project.photo = await shrink(fields.photo.files[0]);
+    }
+    if (current === null) {
+      data.projects.push(project);
+    } else {
+      data.projects[current] = project;
+    }
+    dirty = true;
+    dialog.close();
+    render();
+  };
+
+  const bar = make('div', 'admin-bar');
+  const editButton = make('button', 'admin-btn', 'Modifier');
+  const addButton = make('button', 'admin-btn', '+ Ajouter un projet');
+  const saveButton = make('button', 'admin-btn', 'Publier');
+  editButton.onclick = startEditing;
+  addButton.onclick = () => openForm(null);
+  saveButton.onclick = publish;
+  addButton.hidden = true;
+  saveButton.hidden = true;
+  bar.append(editButton, addButton, saveButton);
+
+  if (location.hash === '#admin' || localStorage.getItem(TOKEN_KEY)) {
+    document.body.append(bar);
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#admin') {
+      document.body.append(bar);
+    }
+  });
+  window.addEventListener('beforeunload', event => {
+    if (dirty) {
+      event.preventDefault();
+    }
+  });
+
+  fetch('content.json', { cache: 'no-store' })
+    .then(response => {
+      if (response.ok) {
+        return response.json();
+      }
+      return data;
+    })
+    .then(saved => {
+      if (!editing) {
+        data = saved;
+        render();
+      }
+    })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>
